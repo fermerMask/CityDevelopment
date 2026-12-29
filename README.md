@@ -1,23 +1,27 @@
-# City Development application
+# IKOMAP · City Development
 
-## このアプリの説明
-このプロジェクトは、PythonとKivyを使用して開発された観光マップアプリです。ユーザーは地図上で定義された観光地を検索して、その街を楽しむことが出来ます。
+[日本語の原文](README.ja.md)
 
+A Japanese tourism app prototype built with Python, Kivy and KivyMD. The interface explores how visitors might move from a welcome screen to local recommendations and a city map.
 
-## テクノロジー
-* Python : アプリのロジックの実装の為のプログラミング言語
+![Concept illustration for IKOMAP · City Development](overview.svg)
 
-* Kivy : ユーザーインターフェースを構築するためのフレームワーク
+*Concept illustration*
 
-## 使用方法
-1. このリポジトリをクローンし、ローカル環境にプロジェクトを読み込みます。
-2. requirements.txtからライブラリをインストールします。
+## Explore the prototype
 
-## 機能
-* 地図上の観光地の表示
-* 市内のおすすめ観光情報の表示
-* グルメやお土産等の情報
-* ふるさと納税商品の紹介と購入
+| File | What to inspect |
+| --- | --- |
+| [UI.kv](UI.kv) | Splash screen, tabs and navigation labels |
+| [main.py](main.py) | Screen classes, Japanese font registration and map coordinates |
+| [assets/font](assets/font/) | Japanese typefaces bundled with the project |
 
-## ライセンス
-このプロジェクトはMITライセンスで保証されています。
+The navigation includes Home, Map and Search. Several tabs contain placeholder text. Attraction search and shopping recommendations are design goals.
+
+## Development notes
+
+The original environment uses Kivy, KivyMD with the legacy `MDTabsBase` API and `kivy_garden.mapview`. Package versions are unpinned.
+
+Before launching, point `resource_add_path` in `main.py` at the local `assets/font` directory. The original path is specific to the developer’s Windows machine. The splash asset contains SVG data despite its PNG extension and may need conversion for your image provider.
+
+Run `python main.py` from the repository root so Kivy can locate `UI.kv`. Start by checking that the welcome screen opens and the Japanese text renders correctly.
